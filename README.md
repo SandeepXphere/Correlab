@@ -36,7 +36,7 @@
   <table>
     <tr>
       <td align="center" width="33.33%">
-        <img src="IMG_20261212_152726.png" alt="Screenshot 1" width="100%"><br>
+        <img src="IMG_20261212_152725.png" alt="Screenshot 1" width="100%"><br>
         <sub><strong>View 1</strong></sub>
       </td>
       <td align="center" width="33.33%">

@@ -32,6 +32,24 @@
     <strong>Installation:</strong> No conventional installation required. Open the application in a modern web browser and start exploring statistical relationships.
   </p>
 </blockquote>
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="33.33%">
+        <img src="IMG_20261212_152726.png" alt="Screenshot 1" width="100%"><br>
+        <sub><strong>View 1</strong></sub>
+      </td>
+      <td align="center" width="33.33%">
+        <img src="IMG_20261212_152739.png" alt="Screenshot 2" width="100%"><br>
+        <sub><strong>View 2</strong></sub>
+      </td>
+      <td align="center" width="33.33%">
+        <img src="IMG_20261212_152751.png" alt="Screenshot 3" width="100%"><br>
+        <sub><strong>View 3</strong></sub>
+      </td>
+    </tr>
+  </table>
+</div>
 
 <hr>
 

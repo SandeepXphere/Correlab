@@ -1,183 +1,157 @@
+Here is a combined, complete README.md for your SandeepXphere/Correlab repository that brings together the structure of the earlier draft, every feature in CorrelaLab Pro Studio, your preferred credit (Sandeep without a surname), and a concise section about you.
+Combined README.md (Copy & Paste into SandeepXphere/Correlab/README.md)
 # CorrelaLab Pro Studio
 
 **Interactive 2D & 3D Scatter Plot, Correlation, Multiple Regression & Biostatistics Studio**
 
-[![Launch Live App](https://img.shields.io/badge/Launch_Live_App-CorrelaLab_Pro_Studio-22d3ee?style=for-the-badge)](https://sandeepxphere.github.io/Correlab/)
-[![HTML5](https://img.shields.io/badge/HTML5-Canvas_HiDPI-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://sandeepxphere.github.io/Correlab/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B_Engine-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://sandeepxphere.github.io/Correlab/)
-[![Made by Sandeep](https://img.shields.io/badge/Made_by-Sandeep-34d399?style=for-the-badge)](https://www.instagram.com/sandeepxphere)
+[![Live App](https://img.shields.io/badge/Live_App-CorrelaLab_Pro_Studio-22d3ee?style=for-the-badge)](https://sandeepxphere.github.io/Correlab/)
+[![GitHub Pages](https://img.shields.io/badge/Hosted_On-GitHub_Pages-34d399?style=for-the-badge)](https://sandeepxphere.github.io/Correlab/)
+[![Made by Sandeep](https://img.shields.io/badge/Made_by-Sandeep-a78bfa?style=for-the-badge)](https://www.instagram.com/sandeepxphere)
 
-> **Live Application:** [https://sandeepxphere.github.io/Correlab/](https://sandeepxphere.github.io/Correlab/)  
-> **Zero Installation:** Runs directly in any mobile, tablet, or desktop web browser with instant offline-capable computation.
+Explore data. Understand relationships. Test statistical models. Learn through visualization.
+
+> **Start Exploring:** [https://sandeepxphere.github.io/Correlab/](https://sandeepxphere.github.io/Correlab/)  
+> No software installation is required to use the hosted web application.
 
 ---
 
 ## Table of Contents
 
-1. [About the Project](#about-the-project)
-2. [Who It Is Built For](#who-it-is-built-for)
-3. [Complete 8-Tab Workspace Architecture](#complete-8-tab-workspace-architecture)
-4. [Statistical & Mathematical Engine](#statistical--mathematical-engine)
-5. [2D & 3D Visualization & Diagnostic Suite](#2d--3d-visualization--diagnostic-suite)
-6. [Curated Scientific Datasets & Paradox Traps](#curated-scientific-datasets--paradox-traps)
-7. [Export, Theme & Customization Studio](#export-theme--customization-studio)
-8. [How to Use the Live App](#how-to-use-the-live-app)
-9. [Privacy, Consent & Data Security](#privacy-consent--data-security)
-10. [Repository Structure](#repository-structure)
-11. [Author & Connect](#author--connect)
+1. [Overview](#overview)
+2. [Key Features](#key-features)
+3. [Getting Started](#getting-started)
+4. [Technology](#technology)
+5. [Repository Structure](#repository-structure)
+6. [Statistical & Scientific Disclaimer](#statistical--scientific-disclaimer)
+7. [Data, Privacy & Cloud Services](#data-privacy--cloud-services)
+8. [Deployment & Project Goals](#deployment--project-goals)
+9. [About the Creator](#about-the-creator)
+10. [License](#license)
 
 ---
 
-## About the Project
+## Overview
 
-**CorrelaLab Pro Studio** is a comprehensive, browser-based statistical visualization and analytical workbench built to bridge textbook theory and research-grade data analysis. Instead of treating correlation and regression as static numbers, CorrelaLab lets students, educators, and researchers manipulate observations in real time across **2D plots and 3D interactive cubes**, test statistical assumptions with formal hypothesis tests, generate step-by-step worked solutions, and practice with auto-graded drills.
+**CorrelaLab Pro Studio** is an interactive, browser-based scientific statistics and data visualization platform designed to make correlation, regression, statistical diagnostics, and biostatistical analysis accessible and visual.
 
-### Core Design Pillars
-- **Adaptive Knowledge Depth:** Switch seamlessly between **Foundational**, **Undergraduate (UG)**, **Master's**, and **PhD** complexity levels to reveal or simplify advanced overlays, diagnostics, and equations.
-- **High-Scale Performance:** Renders crisp HiDPI vector graphics for standard datasets and automatically switches to **2D Density Rasterization** for large synthetic datasets (`10,000` to `100,000+` observations) without browser lag.
-- **Numerical Rigor:** Uses **Householder QR decomposition**, exact **Student-*t* quantiles**, **Breusch–Pagan**, **Jarque–Bera**, and **Nested *F*-tests**, verified against SciPy and NIST reference benchmarks.
+It combines **interactive 2D and 3D scatter plots**, **correlation and regression modeling**, **statistical inference**, **diagnostic sub-plots**, **a 10-mode step-by-step question solver**, and **an auto-graded practice arena** in one workspace. Built for students, educators, and researchers, CorrelaLab connects mathematical theory with practical data exploration through interactive experimentation and clear scientific interpretation.
 
 ---
 
-## Who It Is Built For
+## Key Features
 
-| Audience | How CorrelaLab Helps |
-| :--- | :--- |
-| **Foundational & High-School Learners** | Visualizes positive, negative, and zero correlation with quadrant centroids, residual droplines, SSE residual squares, and plain-language D-F-S-O (Direction, Form, Strength, Outliers) summaries. |
-| **Undergraduate (UG) Students** | Provides a 10-mode step-by-step Question Solver with raw-score summation tables, tie-corrected Spearman ranks, OLS equations, and an auto-graded Practice Arena. |
-| **Master's & Postgraduate Researchers** | Delivers 3D multiple regression planes, partial/semi-partial correlations, Variance Inflation Factors (VIF), Theil–Sen robust lines, LOESS smoothing, and multi-model AIC/BIC comparison. |
-| **Biomedical, Clinical & Lab Analysts** | Includes built-in datasets for BMI vs. Blood Pressure, Glucose vs. HbA1c, Drug Dose-Response, Enzyme Kinetics, Toxicology, and direct CSV/JSON import with APA & LaTeX citation export. |
+### 1. Interactive 2D & 3D Visualization
+- **2D Plot Modes:** Standard scatter, 2D density heatmap, bubble sized by *Z*, and bubble sized by Cook's distance.
+- **2D Controls & Tools:** Zoom, pan, point hover inspection, add/remove points, 2-point distance and slope measurement, coordinate crosshair, axis swap (`X ↔ Y`), customizable titles, axis names, units, and subgroup labels, plus aspect ratio options (*Auto, 1:1, 4:3, 16:9, 16:10, 3:2, 2:1, Golden Ratio 1.618:1, 3:4, 9:16,* and *1:1 Equal Data Units*).
+- **3D Cube Visualization:** Drag-to-orbit 3D cube (`X, Y, Z`), camera angle presets (*Isometric, Opposite Iso, XY Top, XZ Front, YZ Side, Horizon, Bird's-Eye*), perspective/orthographic toggle, auto-orbit, 3D regression plane, wall shadows, residual droplines, and PC1 vector.
 
----
+### 2. Correlation Analysis
+- **Pearson's correlation coefficient (*r*)** (with 95% confidence interval)
+- **Spearman's rank correlation (*ρ*)** (with tie handling)
+- **Kendall's rank correlation (*τ*b)**
+- **Distance correlation (`dCor`)** for non-linear relationships
+- **Winsorized robust *r***, **Partial correlation**, **Cosine similarity**, and **Mutual information**
+- **Covariance** and **Variance Inflation Factor (VIF)**
 
-## Complete 8-Tab Workspace Architecture
+### 3. Regression Modelling
+- **Models:** Ordinary Least Squares (OLS), Reverse regression (`X on Y`), Theil–Sen robust regression, Orthogonal / Deming PCA regression, Quadratic fit, Cubic fit, LOESS smoothing, and 3D multiple regression.
+- **Model Comparison Metrics:** Fitted equations, **R²** and **Adjusted R²**, **RMSE**, **MAE**, **AIC**, and **BIC**.
 
-### 1. Workspace (Interactive Plotting & Data Studio)
-- **Dataset Presets & Unlimited *n* Generator:** Load 35+ curated scientific datasets or generate reproducible synthetic datasets (`Mulberry32` seeded PRNG) with custom sample size *n*, target *r*, and noise spread *σ*.
-- **Axis & Series Naming:** Customize chart titles, X/Y/Z axis names, measurement units, and subgroup legend labels.
-- **Axis Transformations:** Apply `Log₁₀(X)`, `Log₁₀(Y)`, `Log–Log`, `Square-Root (√)`, `Z-Score Standardization`, or `Rank Transform` in one click.
-- **Dedicated Data Editor:** Filter rows (All, Outliers, High Leverage, or by Subgroup), sort by any axis or residual magnitude, add/duplicate/delete points, inject outliers, trim flagged outliers, add Gaussian jitter, normalize to `[0, 1]`, or paste/upload CSV/TSV files.
-- **Quick Prediction & Audit:** Compute point predictions `ŷ` with exact **95% Confidence Intervals** and **95% Prediction Intervals**, automatic interpolation vs. extrapolation warnings, and a real-time assumption quality meter.
+### 4. Statistical Diagnostics
+- **Below-Graph Diagnostic Sub-Plots:** Residuals vs. fitted values, Normal Q–Q plot, Cook's distance, Scale–Location plot, and Leverage vs. residual plot.
+- **Visual Overlays & Checks:** Studentized residuals, 95% confidence and prediction bands, confidence ellipses, convex hulls, marginal histograms, SSE residual squares, and with-vs.-without outlier comparison.
 
-### 2. Scientific Workbench
-- **Complete Correlation Suite:** Computes Pearson *r* (with Fisher-*z* 95% CI), Spearman *ρ*, Kendall *τ*b, Distance Correlation (`dCor`), 5% Winsorized robust *r*, Partial Correlation `r_{XY·Z}`, Cosine Similarity, and Shannon Mutual Information (bits).
-- **Multi-Model Regression Comparison Matrix:** Evaluates **OLS Linear**, **Theil–Sen Robust**, **Orthogonal (Deming PCA)**, **Quadratic (QR Deg 2)**, **Cubic (QR Deg 3)**, **Logarithmic**, **Exponential**, and **Power-Law** models side-by-side using `R²`, `RMSE`, `MAE`, `AIC`, and `BIC`.
-- **Pairwise, Partial & VIF Matrix:** Color-coded `X · Y · Z` correlation matrix with first-order partial correlations and multicollinearity diagnostics.
-- **Non-Parametric Bootstrap CI Simulator:** Runs `500`, `1,000`, or `2,000` empirical bootstrap resamples to plot the sampling distribution of *r* and compute empirical 95% confidence intervals without normality assumptions.
-- **Power Analysis & Fisher-*z* Comparator:** Calculates required sample size *n* for target `|r|`, `α`, and statistical power, and tests whether two independent correlations (`r₁` vs. `r₂`) differ significantly.
-- **Formal Assumption Tests & Validation Suite:** Displays exact *p*-values for Student-*t*, Koenker Breusch–Pagan, Jarque–Bera, and Nested *F*-tests alongside an automated **15-point SciPy/NIST benchmark verification suite**.
+### 5. Statistical Inference & Scientific Analysis
+- Hypothesis testing for correlation (*t*-statistics, *F*-statistics, and *p*-values)
+- Confidence intervals and statistical power / sample-size calculations
+- Fisher's *z* comparison of two correlations
+- Bootstrap confidence intervals and formal statistical assumption diagnostics
 
-### 3. Question Solver (10 Step-by-Step Modes)
-Generates complete worked solutions with formatted mathematical equations and summation tables:
-1. **Pearson's Correlation (*r*) & Covariance** (raw-score summation table & substitution)
-2. **Spearman's Rank Correlation (*ρ*)** (automatic tie detection & tie-correction factor)
-3. **Simple Linear Regression (`Y on X` & `X on Y`)** (normal equations & centroid intersection)
-4. **Forward & Inverse Prediction** (point estimate, exact 95% CI, and 95% PI)
-5. **Coefficient of Determination (`R²`) & ANOVA** (`SST = SSR + SSE` decomposition)
-6. **Hypothesis Test for Correlation (`H₀: ρ = 0`)** (*t*-statistic, *F*-statistic, exact *p*-value, Fisher-*z* CI)
-7. **3D Multiple Regression & Partial Correlation** (`Ŷ = b₀ + b₁X + b₂Z`, `r_{XY·Z}`, and VIF)
-8. **Outlier, Leverage & Cook's Distance Diagnostics** (row-by-row `hᵢᵢ`, `zᵢ`, and `Dᵢ` audit)
-9. **Robust Theil–Sen, Distance Correlation (`dCor`) & AIC/BIC Winner**
-10. **Statistical Power, Required Sample Size & Fisher-*z* Derivation**
+### 6. Automated Statistical Validation
+- Built-in verification suite in the Scientific Workbench covering **Anscombe's Quartet**, **Student-*t* critical values**, **Pearson *r* and OLS estimates**, **studentized residuals**, **Cook's distance**, **Breusch–Pagan**, **Jarque–Bera**, **zero-variance edge cases**, **singular 3D regression detection**, and **polynomial regression recovery**.
+- Users can run the verification tests directly from the Scientific Workbench.
 
-### 4. Practice Arena
-- Generates randomized, interactive problems across **Foundational**, **UG**, **Master's**, and **PhD** tiers covering Scatter Diagnosis, Pearson's *r*, Spearman's *ρ*, Linear Regression, `R²` Variance Decomposition, and Hypothesis Testing.
-- Includes inline mini-scatter previews, hints, partial-credit grading (`0–4` marks), streak tracking, and 1-click loading of any practice problem into the main Visualizer.
+### 7. Step-by-Step Statistical Question Solver
+Walks through worked derivations across 10 problem modes:
+1. Pearson's correlation (*r*) and covariance
+2. Spearman's rank correlation (*ρ*) with tie correction
+3. Simple linear regression (`Y on X` and `X on Y`)
+4. Forward and inverse prediction (with 95% CI and PI)
+5. Coefficient of determination (`R²`) and ANOVA decomposition
+6. Hypothesis test for correlation (`H₀: ρ = 0`)
+7. 3D multiple regression and partial correlation
+8. Outlier, leverage, and Cook's distance diagnostics
+9. Robust regression, distance correlation, and AIC/BIC comparison
+10. Statistical power, sample size, and Fisher's *z*
 
-### 5. Full Analysis Dashboard
-- **D-F-S-O & Assumption Audit:** Summarizes Direction, Form/Linearity, Strength, Outliers/Cook's *D*, Homoscedasticity, and Durbin–Watson autocorrelation.
-- **Publication Narratives:** Generates both a plain-English analytical summary and a formatted **APA-style statistical report**.
-- **Complete Univariate & Bivariate Tables:** Full descriptive statistics (`n`, Mean, Median, SD, Variance, IQR, Min, Max, Skewness, Kurtosis) for `X`, `Y`, and `Z`.
+### 8. Interactive Practice Arena
+- Randomized practice questions with automatic grading across **Foundational**, **Undergraduate**, **Master's**, and **PhD / Research** levels.
+- Covers scatter-plot interpretation, correlation, regression, `R²`, hypothesis testing, and diagnostics with worked solutions.
 
-### 6. Reference & Global Finder
-- Searchable encyclopedia covering every tool, regression formula, below-graph diagnostic plot, aspect ratio, theme control, and statistical trap with 1-click jump navigation.
+### 9. Data Management, Presets & Export
+- **35+ Built-In Presets:** 3D multivariate studies, classic correlation patterns, diagnostic traps and paradoxes (*Anscombe's Quartet I–IV, Simpson's Paradox, curvilinear and wave traps*), and domain datasets (*biomedical/clinical, physics/chemistry, climate, economics, and sports*).
+- **Data Tools:** Reproducible synthetic dataset generator with random seeds, dedicated row editor, axis transformations (*Log₁₀, Sqrt, Z-Score, Rank*), CSV import/export, and JSON project save/import.
+- **Exports & Persistence:** PNG, printable PDF, Excel-compatible `.xls`, CSV, JSON project bundle, copyable APA and LaTeX text, shareable project links, and local workspace autosave.
 
-### 7. My Dashboard (Personal Progress & Cross-Device Save)
-- Displays your personal session timer, action velocity sparkline, feature breakdown, and saved project snapshots.
-- **Optional Permanent Account:** Create a personal **User ID & Password** to save and restore your projects across any phone or computer.
+### 10. Theme & Backdrop Customization Studio
+- **8 Curated Scientific Themes:** *Cosmic Slate, Glacial Light, Bio-Lab, Astrolabe, Monograph, Oceanic, Solar Obsidian,* and *Botanical*.
+- **Custom Studio:** Manual color pickers, shade/brightness, hue, and panel glass transparency sliders, saved custom themes, and procedural canvas background designs (plus custom image upload).
 
-### 8. Owner Control Center
-- Server-verified administrative dashboard for monitoring aggregate platform usage, daily activity trends, and exporting global analytics reports (`.xls`, `.pdf`, `.csv`, `.json`).
-
----
-
-## Statistical & Mathematical Engine
-
-| Category | Implemented Methods & Formulas |
-| :--- | :--- |
-| **Linear & Rank Correlation** | Pearson *r*, Fisher-*z* 95% CI, Spearman *ρ* (exact mid-rank tie handling), Kendall's *τ*b |
-| **Non-Linear & Robust Measures** | Distance Correlation (`dCor`), Shannon Mutual Information (bits), Cosine Similarity, 5% Winsorized *r*, Theil–Sen Median Slope, Orthogonal (Deming PCA) Regression |
-| **Multivariate & Polynomial** | Householder QR Multiple Regression (`Ŷ = b₀ + b₁X + b₂Z`), Standardized Quadratic & Cubic Polynomials, First-Order Partial Correlations (`r_{XY·Z}`), Semi-Partial Correlations, Variance Inflation Factor (`VIF`) |
-| **Formal Hypothesis Tests** | Two-tailed Student-*t* (`df = n - 2`), Exact Student-*t* Inverse Quantiles (`tInv`), Koenker Studentized Breusch–Pagan (`χ²₁`), Jarque–Bera Normality (`χ²₂`), Nested Quadratic *F*-Test (`F_{1, n-3}`), Durbin–Watson (`DW`) |
-| **Influence & Outlier Diagnostics** | Hat Matrix Leverage (`hᵢᵢ`), Internally & Externally Studentized Residuals (`rᵢ`, `tᵢ`), Cook's Distance (`Dᵢ` with `4/n` threshold), With-vs.-Without Outlier Comparison |
+### 11. User Dashboard & Owner Control
+- Personal dashboard with saved projects, activity summaries, and optional account save/restore across devices, alongside a restricted Owner Control interface.
+- Account and cloud synchronization features rely on a separately configured backend service.
 
 ---
 
-## 2D & 3D Visualization & Diagnostic Suite
+## Getting Started
 
-- **2D View Modes:** Standard Scatter, 2D Density Heatmap, Bubble (Size = Z), and Bubble (Size = Cook's *D*).
-- **2D Color Encodings:** Subgroup, Z-Value Gradient, Residual Magnitude `|eᵢ|`, Leverage `hᵢᵢ`, and Quadrant (`Q1–Q4`).
-- **2D Aspect Ratios:** Auto Fluid, `1:1` Square, `4:3` Academic, `16:9` Widescreen, `16:10` Studio, `3:2` Publication, `2:1` Panoramic, `1.618:1` Golden Ratio, `3:4` Portrait, `9:16` Vertical Mobile, and `1:1` Equal Data Units.
-- **Interactive 2D Tools:** Mouse-wheel zoom, drag pan, `+ Add Point` click mode, 2-point Distance & Slope Ruler (`Measure`), coordinate crosshair, `Swap X↔Y`, `Auto-Best Fit`, and `Shift+Click` point deletion.
-- **3D Interactive Cube:** Drag-to-orbit rotation, 7 camera angle presets (*Isometric, Opposite Iso, XY Top, XZ Front, YZ Side, Horizon, Bird's-Eye*), Perspective/Orthographic toggle, Auto-Orbit, 3D Regression Plane, Wall Shadows (`XY/XZ/YZ`), 3D Residual Droplines, and PC1 Vector.
-- **5 Below-Graph Diagnostic Sub-Plots:**
-  1. **Residuals vs. Fitted**
-  2. **Normal Q-Q Plot**
-  3. **Cook's Distance Bar Chart**
-  4. **Scale–Location Plot** (`√|Std Residual|` vs. Fitted)
-  5. **Leverage vs. Standardized Residual**
+### Use the Hosted Web App
+1. Open **[https://sandeepxphere.github.io/Correlab/](https://sandeepxphere.github.io/Correlab/)** in a modern browser.
+2. Enter your name, review the privacy notice, check the consent box, and enter the workspace.
+3. Choose your learning level and switch between **2D Plot** and **3D Cube**.
+4. Select a preset or enter custom data, then explore the **Scientific Workbench**, **Question Solver**, **Practice Arena**, and **Full Analysis** tabs.
 
----
+### Run Locally
+```bash
+git clone [https://github.com/sandeepxphere/Correlab.git](https://github.com/sandeepxphere/Correlab.git)
 
-## Curated Scientific Datasets & Paradox Traps
-
-CorrelaLab ships with **35+ built-in datasets** across 6 domains:
-- **3D Multivariate Studies:** Study Hours & Sleep vs. Exam Score, Age & BMI vs. Serum Cholesterol, Temp & Pressure vs. Reaction Yield, Rainfall & Fertilizer vs. Crop Yield, Exercise & Diet vs. Longevity Index.
-- **Classic Correlation Patterns:** Perfect Positive (`r = +1`), Strong/Moderate/Weak Positive, Uncorrelated Random Cloud (`r ≈ 0`), Weak/Strong/Perfect Negative (`r = -1`).
-- **Diagnostic Traps & Paradoxes:** **Anscombe's Quartet (Sets I–IV)**, **Simpson's Paradox** (2 subgroups & 3 cohorts), Curvilinear Enzyme Activity vs. pH, Harmonic Sine Wave (`dCor` detection), Single Extreme Outlier Distortion, Bimodal Clusters, Heteroscedastic Funnel, and Range Restriction Trap.
-- **Biomedical & Clinical:** BMI vs. Systolic BP, Resting HR vs. VO₂ Max, Fasting Glucose vs. HbA1c, Drug Dose vs. Receptor Binding, Arsenic Exposure vs. Mortality, Antibiotic Conc. vs. Bacterial CFU, Sleep vs. Cortisol, Altitude vs. Hemoglobin, Serum Vitamin D vs. BMD.
-- **Physics & Chemistry:** Hooke's Law, Boyle's Law, Radioactive Decay, Arrhenius Kinetics.
-- **Climate, Economics & Sports:** Atmospheric CO₂ vs. Temp Anomaly, GDP per Capita vs. Life Expectancy, Cricket T20 Strike Rate vs. Season Runs, Ad Spend vs. Revenue, Urbanization vs. Renewable Grid Share.
-
----
-
-## Export, Theme & Customization Studio
-
-- **Granular Save & Share Studio:** Choose exact components (*Main Chart, Diagnostic Plot, KPI Header, Full Stats Tables, Model Matrix, D-F-S-O & APA Narrative, Raw Dataset, Theme Config*) and export as:
-  - **1× / 2× / 3× Retina PNG**
-  - **Printable PDF Report**
-  - **Multi-Sheet Excel Workbook (`.xls`)**
-  - **CSV Dataset**
-  - **JSON Project Bundle** (re-importable anytime)
-  - **APA & LaTeX Citations** or **Shareable Project URL**
-- **Theme & Backdrop Studio:**
-  - **8 Curated Scientific Themes:** *Cosmic Slate, Glacial Light, Bio-Lab, Astrolabe, Monograph, Oceanic, Solar Obsidian, Botanical*.
-  - **Unlimited Custom Theme Builder:** Adjust Page, Surface, Canvas, Primary, Secondary, and Text colors with Brightness, Hue, and Glass Transparency sliders, plus save custom themes.
-  - **14 Procedural Scientific Backgrounds + Custom Image Upload:** *Observatory Astrolabe, Constellation Network, Isometric 3D Lattice, Coordinate Blueprint, DNA Helix & Hex Lattice, Cellular Voronoi Mosaic, Gaussian Bell Curves, Lissajous Phase Curves, Wave Interference, Spectral Aurora, Neural Synapse Mesh, Topographic Contours, Polar Radar, Instrument Circuitry*.
-
----
-
-## How to Use the Live App
-
-1. Open **[https://sandeepxphere.github.io/Correlab/](https://sandeepxphere.github.io/Correlab/)** in Chrome, Safari, Edge, or Firefox on mobile or desktop.
-2. Enter your display name, review the **Privacy & Activity Notice**, check the consent box, and click **Agree & Continue to CorrelaLab**.
-3. Pick a dataset from **1.1 Dataset Presets**, generate custom data in **1.2 Unlimited *n* Generator**, or paste/upload your own CSV in **3.1 Dedicated Data Editor**.
-4. Toggle between **2D Plot** and **3D Cube** in the top bar, explore overlays below the stage, and switch across tabs **1–7** to run statistical tests, solve textbook problems, or export reports.
-
----
-
-## Privacy, Consent & Data Security
-
-- **Explicit Pre-Consent Gate:** No analytics or geolocation requests execute until a user reads the Privacy Notice and checks the consent box.
-- **What Is Logged (With Consent):** Chosen display name/User ID, browser/device metadata, approximate city/region (via IP/timezone), referral source, datasets/edits entered, and solver/practice results—used solely to restore saved projects across devices and improve the educational tool.
-- **Server-Side Security:** Owner credentials and user password hashes are verified strictly on the server; no administrative passwords or other users' records exist in `index.html`.
-- **User Best Practices:** Users are advised never to enter sensitive personal information into datasets and never to reuse personal Google or banking passwords when creating a study ID.
-
----
-
-## Repository Structure
-
-```text
+Open index.html in a modern web browser, or download index.html directly from the repository. (Some account, cloud synchronization, and backend-dependent features may not work unless their external service is configured.)
+Technology
+ * HTML5 & HTML Canvas — Application structure and 2D/3D interactive graphical rendering
+ * CSS3 — Responsive interface, themes, and visual styling
+ * JavaScript — Statistical computations, diagnostics, solver/practice logic, and application interactions
+ * Browser Local Storage — Local workspace and preference persistence
+ * External Backend Service — Account and cloud-related operations (maintained separately)
+Repository Structure
 Correlab/
-├── index.html   # Complete self-contained CorrelaLab Pro Studio web application
-└── README.md    # Full project documentation, mathematical reference & usage guide
+├── index.html
+└── README.md
+
+Statistical & Scientific Disclaimer
+CorrelaLab Pro Studio is an educational and exploratory statistical analysis tool. Statistical results should be interpreted in the context of the dataset, assumptions, sample size, and selected analytical method. Automated validation checks cover selected reference cases; they do not establish that every possible calculation, dataset, or analytical workflow is error-free. For academic publications, clinical research, regulatory submissions, or other high-stakes applications, independently verify important results using established statistical software and appropriate methodological review.
+Data, Privacy & Cloud Services
+The application uses browser storage for local preferences, workspace information, projects, and activity records, and relies on an external backend service maintained separately from this repository for account and cloud features. Users should review the application's privacy and consent information before using account or cloud features, avoid entering sensitive personal details, and never reuse personal passwords.
+Deployment & Project Goals
+Hosted via GitHub Pages at https://sandeepxphere.github.io/Correlab/ directly from the single-file index.html build without a traditional build step.
+CorrelaLab aims to make statistical concepts easier to understand through visualization, connect theoretical statistics with practical analysis, support undergraduate and postgraduate learning, encourage scientific reasoning, and bring multiple statistical learning and analysis tools into one accessible platform.
+About the Creator
+Made by Sandeep
+B.Sc. (Hons.) Biomedical Science student, science writer, and creator of interactive study visualizers and educational tools.
+ * GitHub: https://github.com/SandeepXphere
+ * Instagram: https://www.instagram.com/sandeepxphere
+License
+No open-source license has currently been specified in this repository. Unless a license is added, reuse and redistribution remain subject to applicable copyright law.
+
+---
+
+### Should You Add Screenshots to the README?
+
+**Yes—adding 1 or 2 screenshots makes a GitHub README much more engaging**, especially for students and visitors deciding whether to open the link, as long as you keep them clean and well-organized:
+
+* **Why they help:** Visitors immediately see what the 2D scatter plot, overlays, and 3D cube look like before clicking the live app link.
+* **What to show:** A clean view of the **2D Workspace** (with a regression line/CI band and telemetry cards) and optionally a **3D Cube** view.
+* **Privacy check before taking screenshots:** Make sure no personal accounts, private notes, or sensitive details are visible on screen, and crop out browser address/status bars if they look cluttered.
+* **How to add them on GitHub:** Upload an image (like `screenshot-2d.png`) to your `Correlab` repository and embed it in `README.md` using `![CorrelaLab 2D Scatter & Regression View](screenshot-2d.png)` (or skip images for now if you want to keep the repository strictly to `index.html` and `README.md`—both work great).
+
+<FollowUp label="Want me to create a clean preview image you can upload as a screenshot or social banner?" query="Generate a clean preview banner image for CorrelaLab Pro Studio that I can upload to my GitHub repository."/>
+

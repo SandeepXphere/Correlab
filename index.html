@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CorrelaLab Pro Studio — 2D &amp; 3D Correlation &amp; Regression</title>
+<meta name="description" content="Interactive 2D &amp; 3D Scatter Plot, Correlation, Multiple Regression, Question Solver &amp; Biostatistics Studio — Made by Sandeep.">
+<meta property="og:title" content="CorrelaLab Pro Studio — 2D &amp; 3D Correlation &amp; Regression">
+<meta property="og:description" content="Explore 2D &amp; 3D scatter plots, Pearson/Spearman/dCor correlations, regression models, diagnostics, step-by-step question solver, and practice arena.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandeepxphere.github.io/Correlab/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070c18'/%3E%3Cpath d='M6 24 L26 8' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='21' r='2.4' fill='%2334d399'/%3E%3Ccircle cx='16' cy='15' r='2.4' fill='%2322d3ee'/%3E%3Ccircle cx='23' cy='10' r='2.4' fill='%23fbbf24'/%3E%3C/svg%3E">
 <style>
   /* ==========================================================================
      1. CURATED SCIENTIFIC THEMES + UNLIMITED CUSTOM THEME TOKENS
@@ -1200,6 +1206,31 @@
     font-size: 18px;
     font-weight: 700;
   }
+  .consent-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    margin: 9px 0 10px 0;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .consent-check-row input[type="checkbox"] {
+    margin-top: 2px;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .consent-check-row:hover { border-color: var(--primary); }
+
   .privacy-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -2299,6 +2330,7 @@
         <span class="panel-title"><span class="sec-num">7.1</span>My Personal Activity Dashboard</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <span class="sync-pill sync-local tabular" id="telSyncBadge"><span class="autosave-dot"></span>Auto-Saved</span>
+          <button class="btn btn-xs" onclick="openPrivacyModal()">Privacy Notice</button>
           <button class="btn btn-xs btn-primary" onclick="openAuthModal('quick')">Switch User / Login</button>
           <button class="btn btn-xs" onclick="exportMyPersonalData()">Download My JSON</button>
           <button class="btn btn-xs" onclick="exportMyPersonalCSV()">Download My CSV</button>
@@ -2318,6 +2350,7 @@
         <div id="userCreateAccView">
           <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">
             Create a personal <strong>User ID &amp; Password</strong> below to save your progress, activity stats, and saved projects permanently so you can reopen them on any phone or computer.
+            <br><span style="color:var(--amber);font-weight:600;">Password safety:</span> Please choose a unique study password — do <strong>not</strong> reuse your Google, banking, or personal passwords.
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px;">
             <div>
@@ -2525,10 +2558,16 @@
         <div class="field-label"><span>Enter Your Name</span></div>
         <input type="text" id="quickNameInput" style="width:100%;" placeholder="e.g., Alex Morgan" autocomplete="name" onkeydown="if(event.key==='Enter')submitQuickIdentity()">
       </div>
-      <div class="privacy-box">
-        Start right away with just your name. Anytime inside <strong>7. My Dashboard</strong>, you can create a personal <strong>User ID &amp; Password</strong> to save and restore all your work across devices.
+      <div class="privacy-box" style="font-size:11px;">
+        <strong>Privacy &amp; Activity Notice:</strong> To save your work and improve this educational tool, CorrelaLab records your chosen name/User ID, browser &amp; device info, approximate city/region (via IP/timezone), referral source, datasets/edits you enter, and solver/practice results.
+        <br>Please avoid entering sensitive personal details (phone numbers, addresses, or real passwords). You can also create a permanent ID inside <strong>7. My Dashboard</strong> anytime.
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="submitQuickIdentity()">Continue to CorrelaLab</button>
+      <label class="consent-check-row" for="quickConsentChk">
+        <input type="checkbox" id="quickConsentChk" onchange="clearConsentErrors()">
+        <span>I understand and consent to saving my study activity, inputs, device info, and approximate region as described above.</span>
+      </label>
+      <div id="quickConsentErr" class="hidden" style="font-size:11px;color:var(--amber);font-weight:700;margin-bottom:8px;"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="submitQuickIdentity()">Agree &amp; Continue to CorrelaLab</button>
     </div>
 
     <!-- Pane 2: Returning Normal User Login (ID & Password) -->
@@ -2541,8 +2580,12 @@
         <div class="field-label"><span>Your Password</span></div>
         <input type="password" id="modalUserLoginPass" style="width:100%;" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitUserAccountLogin()">
       </div>
+      <label class="consent-check-row" for="loginConsentChk">
+        <input type="checkbox" id="loginConsentChk" onchange="clearConsentErrors()">
+        <span>I consent to saving my session activity, inputs, device/browser details, and approximate region to sync my account and improve CorrelaLab.</span>
+      </label>
       <div id="modalUserLoginErr" class="hidden" style="font-size:11px;color:var(--amber);font-weight:700;margin-bottom:8px;"></div>
-      <button class="btn btn-primary" id="btnModalUserLogin" style="width:100%;" onclick="submitUserAccountLogin()">Sign In &amp; Restore My Data</button>
+      <button class="btn btn-primary" id="btnModalUserLogin" style="width:100%;" onclick="submitUserAccountLogin()">Agree, Sign In &amp; Restore My Data</button>
       <div style="font-size:11px;color:var(--text-soft);margin-top:8px;text-align:center;">
         New user? Use <strong>Open by Name</strong> first, then create an ID &amp; Password inside <strong>My Dashboard</strong>.
       </div>
@@ -2572,6 +2615,32 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- PRIVACY & DATA USAGE NOTICE MODAL -->
+<div class="cl-modal-backdrop hidden" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+  <div class="cl-modal">
+    <div class="cl-modal-head">
+      <div>
+        <div class="panel-title" style="margin-bottom:2px;"><span class="sec-num">PRIVACY</span>Data &amp; Activity Disclosure</div>
+        <div class="cl-modal-title" id="privacyModalTitle">CorrelaLab Privacy Notice</div>
+      </div>
+      <button class="btn btn-xs" onclick="closePrivacyModal()" aria-label="Close privacy notice">✕</button>
+    </div>
+    <div class="privacy-box" style="margin-top:0;">
+      <strong>What is collected (only after your consent):</strong>
+      <ul style="margin:6px 0 6px 18px;line-height:1.6;">
+        <li><strong>Profile:</strong> The display name you enter (and optional User ID if you create an account; passwords are stored only as cryptographic hashes).</li>
+        <li><strong>Study &amp; Lab Activity:</strong> Tabs visited, active study time, datasets/edits you enter or import, Question Solver inputs &amp; results, Practice Arena answers &amp; scores, and saved projects.</li>
+        <li><strong>Technical &amp; General Region Info:</strong> Browser type/version, operating system, screen/viewport size, referral source (e.g., WhatsApp/GitHub/Direct), timezone, and approximate city/region/country.</li>
+      </ul>
+      <strong>How it is used:</strong> Exclusively to restore your saved projects across devices and help the creator evaluate and improve this educational statistics studio. Data is never sold or shared with advertisers.
+      <br><br>
+      <strong>Safety guidelines:</strong> Do not enter sensitive personal data (phone numbers, home addresses, financial/health records) into datasets, and never reuse your personal Google or banking password when creating a study ID.
+    </div>
+    <div id="privacyConsentStatus" class="math-box tabular" style="font-size:11px;margin-top:6px;margin-bottom:10px;">—</div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closePrivacyModal()">Close</button>
   </div>
 </div>
 
@@ -3243,6 +3312,7 @@ const V5_AUDITS_KEY = 'cl_pro_owner_audits';
 const V5_WS_KEY = 'cl_pro_workspace';
 const V5_PROJ_KEY = 'cl_pro_saved_projects';
 const V5_QUEUE_KEY = 'cl_pro_pending_queue';
+const V5_CONSENT_KEY = 'cl_pro_privacy_consent_v1';
 
 let bcSync = null;
 try { bcSync = new BroadcastChannel('correlalab_pro_sync'); } catch (e) {}
@@ -3289,14 +3359,157 @@ function sha256Hex(str) {
   return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
 }
 
+const GEO_CACHE_KEY = 'cl_pro_geo_cache';
+const geoState = {
+  city: '', region: '', country: '', countryCode: '', isp: '', locationLabel: '', fetched: false
+};
+
+function detectEntrySource() {
+  const ref = String(document.referrer || '').trim();
+  const href = String(window.location.href || '');
+  const host = String(window.location.hostname || (window.location.protocol === 'file:' ? 'local-file' : 'unknown'));
+  let utmSource = '', utmMedium = '', utmCampaign = '', customSrc = '';
+  try {
+    const sp = new URLSearchParams(window.location.search || '');
+    utmSource = (sp.get('utm_source') || '').trim();
+    utmMedium = (sp.get('utm_medium') || '').trim();
+    utmCampaign = (sp.get('utm_campaign') || '').trim();
+    customSrc = (sp.get('src') || sp.get('ref') || sp.get('from') || '').trim();
+  } catch (e) {}
+
+  let source = 'Direct / Bookmark';
+  const rLow = ref.toLowerCase();
+  const srcTag = (utmSource || customSrc).toLowerCase();
+  if (window.location.protocol === 'file:' || window.location.protocol === 'content:') source = 'Local HTML File';
+  else if (srcTag) {
+    if (srcTag.includes('wa') || srcTag.includes('whatsapp')) source = 'WhatsApp';
+    else if (srcTag.includes('ig') || srcTag.includes('insta')) source = 'Instagram';
+    else if (srcTag.includes('yt') || srcTag.includes('youtube')) source = 'YouTube';
+    else if (srcTag.includes('tg') || srcTag.includes('tele')) source = 'Telegram';
+    else source = (utmSource || customSrc).slice(0, 32);
+  } else if (rLow) {
+    if (rLow.includes('whatsapp') || rLow.includes('wa.me')) source = 'WhatsApp';
+    else if (rLow.includes('instagram') || rLow.includes('l.instagram')) source = 'Instagram';
+    else if (rLow.includes('youtube') || rLow.includes('youtu.be')) source = 'YouTube';
+    else if (rLow.includes('t.me') || rLow.includes('telegram')) source = 'Telegram';
+    else if (rLow.includes('linkedin') || rLow.includes('lnkd.in')) source = 'LinkedIn';
+    else if (rLow.includes('google.')) source = 'Google Search';
+    else if (rLow.includes('github.')) source = 'GitHub';
+    else if (rLow.includes('facebook') || rLow.includes('fb.com')) source = 'Facebook';
+    else if (rLow.includes('twitter') || rLow.includes('x.com') || rLow.includes('t.co')) source = 'X / Twitter';
+    else {
+      try { source = new URL(ref).hostname.replace(/^www\./, ''); } catch (e) { source = 'External Link'; }
+    }
+  }
+  return {
+    openedFrom: source,
+    referrerUrl: ref ? ref.slice(0, 180) : (window.location.protocol === 'file:' ? 'file://local' : 'Direct'),
+    entryHost: host.slice(0, 80),
+    pageUrl: href.split('#')[0].slice(0, 160),
+    utmSource: (utmSource || customSrc).slice(0, 40),
+    utmMedium: utmMedium.slice(0, 40),
+    utmCampaign: utmCampaign.slice(0, 50)
+  };
+}
+
+function getLocationLabelFallback() {
+  if (geoState.locationLabel) return geoState.locationLabel;
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'UTC';
+  return tz.replace(/_/g, ' ');
+}
+
+async function initGeoLocationAsync() {
+  if (!uState.privacyAccepted) return;
+  try {
+    const cached = sessionStorage.getItem(GEO_CACHE_KEY);
+    if (cached) {
+      const obj = JSON.parse(cached);
+      if (obj && obj.locationLabel) {
+        Object.assign(geoState, obj, { fetched: true });
+        return;
+      }
+    }
+  } catch (e) {}
+  if (!navigator.onLine) return;
+
+  const tryFetchJson = async (url, ms) => {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const t = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+    try {
+      const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+    finally { if (t) clearTimeout(t); }
+  };
+
+  let data = await tryFetchJson('https://ipwho.is/', 4000);
+  if (data && data.success !== false && (data.city || data.country)) {
+    geoState.city = String(data.city || '');
+    geoState.region = String(data.region || '');
+    geoState.country = String(data.country || '');
+    geoState.countryCode = String(data.country_code || '');
+    geoState.isp = String((data.connection && data.connection.isp) || (data.connection && data.connection.org) || '');
+  } else {
+    const d2 = await tryFetchJson('https://ipapi.co/json/', 4000);
+    if (d2 && (d2.city || d2.country_name)) {
+      geoState.city = String(d2.city || '');
+      geoState.region = String(d2.region || '');
+      geoState.country = String(d2.country_name || '');
+      geoState.countryCode = String(d2.country_code || '');
+      geoState.isp = String(d2.org || '');
+    }
+  }
+  const parts = [geoState.city, geoState.region, geoState.country].filter(Boolean);
+  geoState.locationLabel = parts.length ? parts.join(', ') : getLocationLabelFallback();
+  geoState.fetched = true;
+  try { sessionStorage.setItem(GEO_CACHE_KEY, JSON.stringify(geoState)); } catch (e) {}
+  if (uState.uid) {
+    persistVault();
+    syncActivityToSheet(true);
+  }
+}
+
 function detectDeviceMeta() {
   const ua = navigator.userAgent || '';
   const cat = /iPad|Tablet/i.test(ua) ? 'Tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop';
-  const br = /Edg/i.test(ua) ? 'Edge' : /Chrome/i.test(ua) ? 'Chrome' : /Firefox/i.test(ua) ? 'Firefox' : /Safari/i.test(ua) ? 'Safari' : 'Browser';
+  let br = 'Browser', brVer = '';
+  const mEdg = ua.match(/Edg(?:A|iOS)?\/([\d.]+)/);
+  const mOpr = ua.match(/OPR\/([\d.]+)/);
+  const mChr = ua.match(/Chrome\/([\d.]+)/);
+  const mFfx = ua.match(/Firefox\/([\d.]+)/);
+  const mSaf = ua.match(/Version\/([\d.]+).*Safari/);
+  if (mEdg) { br = 'Edge'; brVer = mEdg[1].split('.')[0]; }
+  else if (mOpr) { br = 'Opera'; brVer = mOpr[1].split('.')[0]; }
+  else if (mChr) { br = 'Chrome'; brVer = mChr[1].split('.')[0]; }
+  else if (mFfx) { br = 'Firefox'; brVer = mFfx[1].split('.')[0]; }
+  else if (mSaf) { br = 'Safari'; brVer = mSaf[1].split('.')[0]; }
   const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iOS/i.test(ua) ? 'iOS' : /Win/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'Linux' : 'Other';
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'UTC';
   const lang = navigator.language || 'en';
-  return { category: cat, browser: br, os, label: `${cat} · ${br}`, screen: `${window.screen.width}×${window.screen.height}`, timezone: tz, language: lang };
+  const dpr = Number((window.devicePixelRatio || 1).toFixed(2));
+  const net = (navigator.connection && navigator.connection.effectiveType) ? navigator.connection.effectiveType : '';
+  const src = detectEntrySource();
+  return {
+    category: cat,
+    browser: br,
+    browserVersion: brVer ? `${br} ${brVer}` : br,
+    os,
+    label: `${cat} · ${br}${brVer ? ' ' + brVer : ''}`,
+    screen: `${window.screen.width}×${window.screen.height}`,
+    viewport: `${window.innerWidth}×${window.innerHeight} @${dpr}x${net ? ' · ' + net : ''}`,
+    timezone: tz,
+    language: lang,
+    openedFrom: src.openedFrom,
+    referrerUrl: src.referrerUrl,
+    utmSource: src.utmSource,
+    entryHost: src.entryHost,
+    city: geoState.city || '',
+    region: geoState.region || '',
+    country: geoState.country || '',
+    isp: geoState.isp || '',
+    locationLabel: getLocationLabelFallback()
+  };
 }
 function fmtHMS(sec) {
   const s = Math.max(0, Math.floor(sec || 0));
@@ -3326,6 +3539,8 @@ function defaultCats() {
 const uState = {
   uid: '',
   displayName: '',
+  privacyAccepted: false,
+  privacyAcceptedAtUtc: '',
   accountUserId: '',
   accountToken: '',
   isOwner: false,
@@ -3357,6 +3572,8 @@ const uState = {
   savedProjects: [],
   pendingQueue: [],
   pendingSnapshots: [],
+  pendingDataInputs: [],
+  pendingSolverAnswers: [],
   lastSyncUtc: '',
   failedSaves: 0,
   localErrors: []
@@ -3421,6 +3638,8 @@ function makeSlimPayloadForGet(payload) {
   }
   if (Array.isArray(copy.events) && copy.events.length > 5) copy.events = copy.events.slice(0, 5);
   if (Array.isArray(copy.snapshots) && copy.snapshots.length > 2) copy.snapshots = copy.snapshots.slice(0, 2);
+  if (Array.isArray(copy.dataInputs) && copy.dataInputs.length > 2) copy.dataInputs = copy.dataInputs.slice(0, 2);
+  if (Array.isArray(copy.solverAnswers) && copy.solverAnswers.length > 2) copy.solverAnswers = copy.solverAnswers.slice(0, 2);
   if (copy.user && copy.user.cats) { const uCopy = { ...copy.user }; delete uCopy.cats; copy.user = uCopy; }
   if (copy.stats && copy.stats.cats) {
     const compactCats = {};
@@ -3478,8 +3697,10 @@ async function testSheetConnection(msgElId) {
   show('Checking cloud server...', true);
   try {
     const res = await callSheetApi({ action: 'ping' });
-    if (res && res.ok && res.apiVersion >= 3) {
-      show('Server online & ready (v3 Full Analytics Active).', true);
+    if (res && res.ok && res.apiVersion >= 4) {
+      show('Server online & ready (v4 Deep Analytics Active).', true);
+    } else if (res && res.ok && res.apiVersion >= 3) {
+      show('Server online (v3 active). Update Apps Script to v4 for Location, Inputs & Answers tabs.', true);
     } else if (res && res.ok) {
       show('Server online! Update Code.gs to v3 for full analytics columns.', true);
     } else if (res && /unknown action/i.test(res.error || '')) {
@@ -3511,6 +3732,15 @@ function loadVaultAndUser() {
       if (acc && acc.userId) {
         uState.accountUserId = acc.userId;
         uState.accountToken = acc.accountToken || '';
+      }
+    }
+
+    const cRaw = localStorage.getItem(V5_CONSENT_KEY);
+    if (cRaw) {
+      const cObj = JSON.parse(cRaw);
+      if (cObj && cObj.accepted) {
+        uState.privacyAccepted = true;
+        uState.privacyAcceptedAtUtc = cObj.acceptedAtUtc || '';
       }
     }
 
@@ -3546,7 +3776,18 @@ function buildRichUserRecord() {
     accountType: uState.accountUserId ? 'Registered' : 'Name-Only',
     deviceCategory: dev.category,
     browser: dev.browser,
+    browserVersion: dev.browserVersion,
     osPlatform: dev.os,
+    viewport: dev.viewport,
+    openedFrom: dev.openedFrom,
+    referrerUrl: dev.referrerUrl,
+    utmSource: dev.utmSource,
+    entryHost: dev.entryHost,
+    city: dev.city,
+    region: dev.region,
+    country: dev.country,
+    isp: dev.isp,
+    locationLabel: dev.locationLabel,
     device: dev.label,
     screen: dev.screen,
     timezone: dev.timezone,
@@ -3587,15 +3828,24 @@ function buildRichUserRecord() {
   };
 }
 
+function formatArrayPreview(arr, maxItems) {
+  if (!arr || !arr.length) return '';
+  const cap = Math.min(arr.length, maxItems || 25);
+  const parts = [];
+  for (let i = 0; i < cap; i++) parts.push(Number(arr[i]).toFixed(2).replace(/\.00$/, ''));
+  return parts.join(', ') + (arr.length > cap ? ` ... (+${arr.length - cap} more)` : '');
+}
+
 function queueDatasetSnapshot(trigger) {
   const s = state.stats;
   if (!s || !uState.uid) return;
+  const dev = detectDeviceMeta();
   const snap = {
     snapshotId: 'SNP-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 999),
     uid: uState.uid,
     displayName: uState.displayName || 'Guest',
     accountId: uState.accountUserId || '',
-    trigger: String(trigger || 'analysis').slice(0, 40),
+    trigger: String(trigger || 'analysis').slice(0, 50),
     datasetTitle: String(state.title || '').slice(0, 100),
     dim: state.dim || '2d',
     sampleSize: s.n || 0,
@@ -3614,10 +3864,76 @@ function queueDatasetSnapshot(trigger) {
     outlierCount: s.outlierCount || 0,
     isCurvilinear: !!s.isCurvilinear,
     isHetero: !!s.isHetero,
+    xDataSample: formatArrayPreview(state.rawX, 25),
+    yDataSample: formatArrayPreview(state.rawY, 25),
+    openedFrom: dev.openedFrom,
     timestampUtc: new Date().toISOString()
   };
   uState.pendingSnapshots.push(snap);
   if (uState.pendingSnapshots.length > 20) uState.pendingSnapshots.shift();
+}
+
+function queueUserDataInput(inputType, editedDetail, customXs, customYs, customZs) {
+  if (!uState.uid) return;
+  const s = state.stats;
+  const dev = detectDeviceMeta();
+  const xs = customXs || state.rawX;
+  const ys = customYs || state.rawY;
+  const zs = customZs || state.rawZ;
+  const olsEq = (s && isFinite(s.b)) ? `yHat = ${s.a.toFixed(3)} ${s.b >= 0 ? '+' : '-'} ${Math.abs(s.b).toFixed(4)}X` : 'Undefined';
+  const rec = {
+    inputId: 'DAT-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 999),
+    uid: uState.uid,
+    displayName: uState.displayName || 'Guest',
+    accountId: uState.accountUserId || '',
+    inputType: String(inputType || 'Edit').slice(0, 40),
+    datasetTitle: String(state.title || '').slice(0, 100),
+    axisLabels: `${fullAxisLabel('x')} | ${fullAxisLabel('y')} | ${fullAxisLabel('z')}`.slice(0, 100),
+    sampleSize: xs ? xs.length : state.n,
+    editedDetail: String(editedDetail || '').slice(0, 160),
+    xValuesSample: formatArrayPreview(xs, 25),
+    yValuesSample: formatArrayPreview(ys, 25),
+    zValuesSample: formatArrayPreview(zs, 15),
+    pearsonR: (s && isFinite(s.r)) ? Number(s.r.toFixed(4)) : '',
+    spearmanRho: (s && isFinite(s.rho)) ? Number(s.rho.toFixed(4)) : '',
+    rSquared: (s && isFinite(s.r2)) ? Number(s.r2.toFixed(4)) : '',
+    olsEquation: olsEq,
+    pValue: (s && isFinite(s.pVal)) ? Number(s.pVal.toFixed(6)) : '',
+    outlierCount: s ? (s.outlierCount || 0) : 0,
+    locationLabel: dev.locationLabel,
+    timestampUtc: new Date().toISOString()
+  };
+  uState.pendingDataInputs.push(rec);
+  if (uState.pendingDataInputs.length > 25) uState.pendingDataInputs.shift();
+  clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(() => syncActivityToSheet(true), 2000);
+}
+
+function queueSolverAnswer(toolType, modeOrTopic, difficultyOrParams, inputDataSummary, userSubmittedAnswer, correctOrComputedResult, marksAwarded, maxMarks, accuracyPct, verdict) {
+  if (!uState.uid) return;
+  const dev = detectDeviceMeta();
+  const rec = {
+    recordId: 'ANS-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 999),
+    uid: uState.uid,
+    displayName: uState.displayName || 'Guest',
+    accountId: uState.accountUserId || '',
+    toolType: String(toolType || '').slice(0, 40),
+    modeOrTopic: String(modeOrTopic || '').slice(0, 60),
+    difficultyOrParams: String(difficultyOrParams || '').slice(0, 80),
+    inputDataSummary: String(inputDataSummary || '').slice(0, 260),
+    userSubmittedAnswer: String(userSubmittedAnswer == null ? '' : userSubmittedAnswer).slice(0, 200),
+    correctOrComputedResult: String(correctOrComputedResult == null ? '' : correctOrComputedResult).slice(0, 280),
+    marksAwarded: (marksAwarded === '' || marksAwarded == null) ? '' : Number(marksAwarded),
+    maxMarks: (maxMarks === '' || maxMarks == null) ? '' : Number(maxMarks),
+    accuracyPct: (accuracyPct === '' || accuracyPct == null) ? '' : Number(accuracyPct),
+    verdict: String(verdict || '').slice(0, 90),
+    locationLabel: dev.locationLabel,
+    timestampUtc: new Date().toISOString()
+  };
+  uState.pendingSolverAnswers.push(rec);
+  if (uState.pendingSolverAnswers.length > 25) uState.pendingSolverAnswers.shift();
+  clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(() => syncActivityToSheet(true), 2000);
 }
 
 function activateUserByName(name, isBoot, forcedUid) {
@@ -3715,7 +4031,8 @@ function persistVault() {
 function updateSyncPills() {
   const pending = uState.pendingQueue.length;
   let cls = 'sync-pill sync-cloud tabular', txt = uState.accountUserId ? 'Account Saved' : 'Auto-Saved';
-  if (!navigator.onLine) { cls = 'sync-pill sync-pending tabular'; txt = `Offline · ${pending} Queued`; }
+  if (!uState.privacyAccepted && !uState.isOwner) { cls = 'sync-pill sync-local tabular'; txt = 'Consent Pending'; }
+  else if (!navigator.onLine) { cls = 'sync-pill sync-pending tabular'; txt = `Offline · ${pending} Queued`; }
   else if (pending > 0) { cls = 'sync-pill sync-pending tabular'; txt = `Saving (${pending})`; }
 
   ['autoSavePill', 'telSyncBadge'].forEach(id => {
@@ -3795,7 +4112,11 @@ function logActivity(catKey, summary, extraMeta) {
     timezone: dev.timezone,
     eventDate: utc.slice(0, 10),
     eventHour: nowDt.getHours(),
-    timestampUtc: utc
+    timestampUtc: utc,
+    openedFrom: dev.openedFrom,
+    locationLabel: dev.locationLabel,
+    inputDetail: (extraMeta && extraMeta.inputDetail) ? String(extraMeta.inputDetail).slice(0, 160) : '',
+    resultSummary: (extraMeta && extraMeta.resultSummary) ? String(extraMeta.resultSummary).slice(0, 180) : ((s && isFinite(s.r)) ? `r=${s.r.toFixed(3)}, R2=${(s.r2*100).toFixed(1)}%, p=${fmtP(s.pVal)}` : '')
   };
 
   vault.events.unshift(record);
@@ -3871,10 +4192,12 @@ function restoreWorkspaceAuto() {
    4B. AUTOMATIC CLOUD SYNC (ALL USERS — NAME-ONLY & PERMANENT ACCOUNTS)
    ========================================================================== */
 async function syncActivityToSheet(silent) {
-  if (!navigator.onLine || !uState.uid) { updateSyncPills(); return; }
+  if (!navigator.onLine || !uState.uid || (!uState.privacyAccepted && !uState.isOwner)) { updateSyncPills(); return; }
   const userRec = buildRichUserRecord();
   const batch = uState.pendingQueue.splice(0, 25);
   const snaps = uState.pendingSnapshots.splice(0, 8);
+  const dInputs = uState.pendingDataInputs.splice(0, 10);
+  const sAnswers = uState.pendingSolverAnswers.splice(0, 10);
   try {
     const myProjs = uState.savedProjects.filter(p => !p.ownerUid || p.ownerUid === uState.uid);
     const data = await callSheetApi({
@@ -3882,6 +4205,8 @@ async function syncActivityToSheet(silent) {
       user: userRec,
       events: batch,
       snapshots: snaps,
+      dataInputs: dInputs,
+      solverAnswers: sAnswers,
       accountUserId: uState.accountUserId || '',
       accountToken: uState.accountToken || '',
       stats: buildCurrentStatsPayload(),
@@ -3894,6 +4219,8 @@ async function syncActivityToSheet(silent) {
   } catch (err) {
     uState.pendingQueue = batch.concat(uState.pendingQueue).slice(-150);
     uState.pendingSnapshots = snaps.concat(uState.pendingSnapshots).slice(-20);
+    uState.pendingDataInputs = dInputs.concat(uState.pendingDataInputs).slice(-25);
+    uState.pendingSolverAnswers = sAnswers.concat(uState.pendingSolverAnswers).slice(-25);
     uState.failedSaves++;
     logAppError('Cloud Sync', err);
     persistVault(); updateSyncPills();
@@ -3903,15 +4230,19 @@ async function syncActivityToSheet(silent) {
 
 // Flush pending events when user switches tab or closes browser
 function flushOnLeave() {
-  if (!navigator.onLine || !uState.uid) return;
+  if (!navigator.onLine || !uState.uid || (!uState.privacyAccepted && !uState.isOwner)) return;
   const batch = uState.pendingQueue.splice(0, 15);
   const snaps = uState.pendingSnapshots.splice(0, 4);
-  if (!batch.length && !snaps.length && uState.sessionActiveSeconds < 5) return;
+  const dInputs = uState.pendingDataInputs.splice(0, 6);
+  const sAnswers = uState.pendingSolverAnswers.splice(0, 6);
+  if (!batch.length && !snaps.length && !dInputs.length && !sAnswers.length && uState.sessionActiveSeconds < 5) return;
   const payload = JSON.stringify({
     action: 'sync_activity',
     user: buildRichUserRecord(),
     events: batch,
     snapshots: snaps,
+    dataInputs: dInputs,
+    solverAnswers: sAnswers,
     accountUserId: uState.accountUserId || '',
     accountToken: uState.accountToken || '',
     stats: buildCurrentStatsPayload()
@@ -4039,11 +4370,19 @@ async function submitUserAccountLogin() {
   const pw = document.getElementById('modalUserLoginPass').value || '';
 
   errEl.classList.add('hidden');
+  const lChk = document.getElementById('loginConsentChk');
   if (!userId || !pw) {
     errEl.textContent = 'Enter both your User ID and Password.';
     errEl.classList.remove('hidden');
     return;
   }
+  if (lChk && !lChk.checked) {
+    errEl.textContent = 'Please check the privacy consent box before signing in.';
+    errEl.classList.remove('hidden');
+    toast('Please check the privacy consent box');
+    return;
+  }
+  recordPrivacyConsent();
 
   btn.disabled = true; btn.textContent = 'Signing in & restoring data...';
   try {
@@ -4110,10 +4449,46 @@ function signOutUserAccount() {
 /* ==========================================================================
    4C. NAME ENTRY & SERVER-VERIFIED OWNER LOGIN HANDLERS
    ========================================================================== */
+function recordPrivacyConsent() {
+  const nowUtc = new Date().toISOString();
+  uState.privacyAccepted = true;
+  uState.privacyAcceptedAtUtc = uState.privacyAcceptedAtUtc || nowUtc;
+  try {
+    localStorage.setItem(V5_CONSENT_KEY, JSON.stringify({ accepted: true, acceptedAtUtc: uState.privacyAcceptedAtUtc }));
+  } catch (e) {}
+  if (!geoState.fetched) initGeoLocationAsync();
+}
+
+function clearConsentErrors() {
+  const qErr = document.getElementById('quickConsentErr');
+  if (qErr) qErr.classList.add('hidden');
+  const lErr = document.getElementById('modalUserLoginErr');
+  if (lErr) lErr.classList.add('hidden');
+}
+
+function openPrivacyModal() {
+  const st = document.getElementById('privacyConsentStatus');
+  if (st) {
+    st.textContent = uState.privacyAccepted
+      ? `Consent Status: Accepted (${uState.privacyAcceptedAtUtc ? fmtLocalTs(uState.privacyAcceptedAtUtc) : 'Active on this device'})`
+      : 'Consent Status: Not yet accepted — no activity is synced until you consent.';
+  }
+  document.getElementById('privacyModal').classList.remove('hidden');
+}
+
+function closePrivacyModal() {
+  document.getElementById('privacyModal').classList.add('hidden');
+}
+
 function openAuthModal(tabName) {
   document.getElementById('authModal').classList.remove('hidden');
   const qIn = document.getElementById('quickNameInput');
   if (qIn && uState.displayName) qIn.value = uState.displayName;
+  const qChk = document.getElementById('quickConsentChk');
+  if (qChk) qChk.checked = !!uState.privacyAccepted;
+  const lChk = document.getElementById('loginConsentChk');
+  if (lChk) lChk.checked = !!uState.privacyAccepted;
+  clearConsentErrors();
   switchAuthTab(tabName || 'quick');
   updateOwnerModalUI();
   setTimeout(() => {
@@ -4123,8 +4498,8 @@ function openAuthModal(tabName) {
   }, 50);
 }
 function closeAuthModal() {
-  if (!uState.displayName && !uState.isOwner) {
-    toast('Please enter your name or sign in to continue');
+  if ((!uState.displayName || !uState.privacyAccepted) && !uState.isOwner) {
+    toast('Please enter your name and accept the privacy notice to continue');
     return;
   }
   document.getElementById('authModal').classList.add('hidden');
@@ -4149,7 +4524,20 @@ function updateOwnerModalUI() {
 
 function submitQuickIdentity() {
   const nm = (document.getElementById('quickNameInput').value || '').trim();
-  if (nm.length < 2) { toast('Please enter at least 2 characters for your name'); return; }
+  const chk = document.getElementById('quickConsentChk');
+  const errEl = document.getElementById('quickConsentErr');
+  if (nm.length < 2) {
+    if (errEl) { errEl.textContent = 'Please enter at least 2 characters for your name.'; errEl.classList.remove('hidden'); }
+    toast('Please enter at least 2 characters for your name');
+    return;
+  }
+  if (chk && !chk.checked) {
+    if (errEl) { errEl.textContent = 'Please check the consent box above before continuing.'; errEl.classList.remove('hidden'); }
+    toast('Please check the privacy consent box to continue');
+    return;
+  }
+  if (errEl) errEl.classList.add('hidden');
+  recordPrivacyConsent();
   uState.accountUserId = '';
   uState.accountToken = '';
   activateUserByName(nm, false);
@@ -5649,7 +6037,8 @@ function generateSynthetic() {
   state.labels = { x: 'Variable X', y: 'Variable Y', z: 'Variable Z' }; state.units = { x: '', y: '', z: '' };
   state.edPage = 1; state.view2d = { zoom: 1, panX: 0, panY: 0 };
   syncAxisInputs(); refreshAll();
-  logActivity('presets', `Generated synthetic dataset (n = ${n.toLocaleString()}, seed = ${state.seed})`, { regression: true });
+  queueUserDataInput('Synthetic Generated', `n=${n}, target r=${tr.toFixed(2)}, noise=${noise}, seed=${state.seed}`);
+  logActivity('presets', `Generated synthetic dataset (n = ${n.toLocaleString()}, seed = ${state.seed})`, { regression: true, inputDetail: `n=${n}, target r=${tr.toFixed(2)}, seed=${state.seed}` });
   toast(`Generated ${n.toLocaleString()} points`);
 }
 
@@ -5661,7 +6050,7 @@ function appendPoint(xv, yv, zv, gv) {
   nx[n-1] = xv; ny[n-1] = yv; nz[n-1] = zv; ng[n-1] = gv;
   state.n = n; state.rawX = nx; state.rawY = ny; state.rawZ = nz; state.grp = ng;
   document.getElementById('genNInput').value = n; document.getElementById('nLbl').textContent = n.toLocaleString();
-  refreshAll(); logActivity('edits', `Added observation #${n}`);
+  refreshAll(); queueUserDataInput('Added Point', `Row #${n}: X=${xv}, Y=${yv}, Z=${zv}, Grp=${gv}`); logActivity('edits', `Added observation #${n}`, { inputDetail: `X=${xv}, Y=${yv}, Z=${zv}` });
 }
 function duplicatePoint(idx) { if (idx >= 0 && idx < state.n) { appendPoint(state.rawX[idx], state.rawY[idx], state.rawZ[idx], state.grp[idx]); toast(`Duplicated row #${idx + 1}`); } }
 function removePoint(idx) {
@@ -5967,6 +6356,11 @@ function updateQuickPred() {
   document.getElementById('qPredOut').innerHTML = `<i>ŷ</i> = <b>${yh.toFixed(3)}</b> &nbsp;|&nbsp; Exact 95% CI ±${(s.tCrit95*seM).toFixed(2)} &nbsp;|&nbsp; Exact 95% PI ±${(s.tCrit95*seP).toFixed(2)}`;
   const inside = xv >= s.minX && xv <= s.maxX, b = document.getElementById('qPredBadge');
   b.textContent = inside ? 'Interpolated' : 'Extrapolated!'; b.className = 'badge ' + (inside ? 'badge-secondary' : 'badge-amber');
+  clearTimeout(updateQuickPred._t);
+  updateQuickPred._t = setTimeout(() => {
+    const ciHalf = s.tCrit95 * seM, piHalf = s.tCrit95 * seP;
+    queueSolverAnswer('Quick Prediction', state.title.slice(0, 50), `n=${s.n}, X=${xv}`, `X=${xv} (Range [${s.minX.toFixed(1)}, ${s.maxX.toFixed(1)}])`, `Target X=${xv}`, `yHat=${yh.toFixed(3)} | 95% CI [${(yh-ciHalf).toFixed(2)}, ${(yh+ciHalf).toFixed(2)}] | 95% PI [${(yh-piHalf).toFixed(2)}, ${(yh+piHalf).toFixed(2)}]`, '', '', '', inside ? 'Interpolated' : 'Extrapolated');
+  }, 1400);
 }
 
 function scheduleDraw() {
@@ -6462,7 +6856,7 @@ function editRow(i, k, v) {
   const num = parseFloat(v); if (isNaN(num)) return;
   pushUndo();
   if (k === 'x') state.rawX[i] = num; else if (k === 'y') state.rawY[i] = num; else if (k === 'z') state.rawZ[i] = num; else state.grp[i] = parseInt(v, 10) || 0;
-  refreshAll(); logActivity('edits', `Edited row #${i+1} (${k.toUpperCase()})`);
+  refreshAll(); queueUserDataInput('Edited Cell', `Row #${i+1} ${k.toUpperCase()}=${num} (X=${state.rawX[i]}, Y=${state.rawY[i]}, Z=${state.rawZ[i]})`); logActivity('edits', `Edited row #${i+1} (${k.toUpperCase()})`, { inputDetail: `Row #${i+1} ${k.toUpperCase()}=${num}` });
 }
 function changeEditorPage(d) { state.edPage += d; renderEditorTable(); }
 function jumpEditorRow(r) { const row = Math.max(1, Math.min(state.n, parseInt(r, 10) || 1)); document.getElementById('edFilter').value = 'all'; state.edPage = Math.ceil(row / state.edPageSize); renderEditorTable(); }
@@ -6508,7 +6902,8 @@ function parseCSVText(txt) {
   if (xs.length < 2) { toast('No valid numeric X, Y pairs found'); return; }
   pushUndo(); state.title = `Imported CSV Dataset (n = ${xs.length.toLocaleString()})`;
   setRawData(xs, ys, zs, gs); refreshAll();
-  logActivity('exports', `Imported CSV (${xs.length.toLocaleString()} rows, ${skipped} skipped)`, { importOp: true });
+  queueUserDataInput('CSV Import', `Loaded ${xs.length} rows (${skipped} skipped), axes: ${state.labels.x} vs ${state.labels.y}`, xs, ys, zs);
+  logActivity('exports', `Imported CSV (${xs.length.toLocaleString()} rows, ${skipped} skipped)`, { importOp: true, inputDetail: `n=${xs.length}, ${state.labels.x} vs ${state.labels.y}` });
   toast(`Loaded ${xs.length.toLocaleString()} rows` + (skipped ? ` (${skipped} invalid rows skipped)` : ''));
 }
 function importPastedCSV() { parseCSVText(document.getElementById('csvPasteArea').value); document.getElementById('csvPasteBox').classList.add('hidden'); }
@@ -6631,7 +7026,8 @@ function runBootstrap() {
   [loR,hiR].forEach(v=>{ const x=pad.l+((v-minV)/sp)*pw; bctx.beginPath(); bctx.moveTo(x,pad.t); bctx.lineTo(x,pad.t+ph); bctx.stroke(); });
   bctx.setLineDash([]); bctx.fillStyle=cs.getPropertyValue('--text-soft').trim(); bctx.font='10px '+cs.getPropertyValue('--font-mono');
   bctx.fillText(minV.toFixed(3), pad.l, h-6); bctx.textAlign='right'; bctx.fillText(maxV.toFixed(3), pad.l+pw, h-6);
-  logActivity('science', `Ran ${B} bootstrap resamples`); toast(`Bootstrap (${B} resamples) complete`);
+  queueSolverAnswer('Bootstrap CI', `${B} Resamples`, `n=${state.n}`, `${state.title} (n=${state.n})`, `B=${B}`, `Mean r*=${meanR.toFixed(4)} (SE=${seR.toFixed(4)}) | 95% CI r=[${loR.toFixed(4)}, ${hiR.toFixed(4)}] | Slope b=[${loB.toFixed(3)}, ${hiB.toFixed(3)}]`, '', '', '', 'Empirical 95% CI');
+  logActivity('science', `Ran ${B} bootstrap resamples`, { resultSummary: `r*=${meanR.toFixed(4)} [${loR.toFixed(3)}, ${hiR.toFixed(3)}]` }); toast(`Bootstrap (${B} resamples) complete`);
 }
 
 function calcPowerLab() {
@@ -6645,6 +7041,7 @@ function calcPowerLab() {
     activeTxt = `<br>Active Dataset (<i>n</i> = ${state.n.toLocaleString()}, |<i>r</i>| = ${ar.toFixed(3)}): Post-hoc Achieved Power = <b>${(achPwr*100).toFixed(1)}%</b>`;
   }
   document.getElementById('powerOut').innerHTML = `Required Sample Size for |<i>r</i>| = ${r.toFixed(2)}, <i>α</i> = ${alpha}, Power = ${(pwr*100).toFixed(0)}%: <b><i>n</i> ≥ ${reqN.toLocaleString()}</b>${activeTxt}`;
+  if (state.tab === 'science') { clearTimeout(calcPowerLab._t); calcPowerLab._t = setTimeout(() => { queueSolverAnswer('Power Analysis', 'Sample Size Calc', `|r|=${r.toFixed(2)}, alpha=${alpha}, Power=${(pwr*100).toFixed(0)}%`, `Target |r|=${r.toFixed(2)}`, `alpha=${alpha}, goal=${(pwr*100).toFixed(0)}%`, `Required n >= ${reqN}`, '', '', '', `n >= ${reqN}`); }, 1500); }
 }
 function loadActiveToFisher1() {
   if (!state.stats) return;
@@ -6659,6 +7056,7 @@ function calcFisherComp() {
   const z1 = 0.5*Math.log((1+r1)/(1-r1)), z2 = 0.5*Math.log((1+r2)/(1-r2)), se = Math.sqrt(1/(n1-3) + 1/(n2-3)), zObs = (z1-z2)/se;
   const p = Math.max(0, Math.min(1, 2*(1 - normCDF(Math.abs(zObs)))));
   document.getElementById('fisherOut').innerHTML = `<i>z</i><sub>1</sub> = ${z1.toFixed(3)}, <i>z</i><sub>2</sub> = ${z2.toFixed(3)}, SE = ${se.toFixed(4)}<br>Fisher <i>z</i><sub>obs</sub> = <b>${zObs.toFixed(3)}</b> &nbsp;|&nbsp; Two-tailed <i>p</i> = <b>${fmtP(p)}</b><br>Verdict: <b>${p < 0.05 ? 'Significant difference between r₁ and r₂ (p < 0.05)' : 'No statistically significant difference (p ≥ 0.05)'}</b>`;
+  if (state.tab === 'science') { clearTimeout(calcFisherComp._t); calcFisherComp._t = setTimeout(() => { queueSolverAnswer('Fisher-z Test', 'Compare 2 Correlations', `r1=${r1}, n1=${n1} vs r2=${r2}, n2=${n2}`, `r1=${r1}(n=${n1}), r2=${r2}(n=${n2})`, `z1=${z1.toFixed(3)}, z2=${z2.toFixed(3)}`, `zObs=${zObs.toFixed(3)}, p=${fmtP(p)}`, '', '', '', p < 0.05 ? 'Significant diff (p<0.05)' : 'No significant diff'); }, 1500); }
 }
 
 /* ==========================================================================
@@ -6753,7 +7151,18 @@ function runSolver() {
       <div class="math-box">Observed |<i>r</i>| = <b>${ar.toFixed(4)}</b> ⇒ Fisher <i>z</i><sub><i>r</i></sub> = ½ ln<span class="frac"><span class="num">1 + <i>r</i></span><span class="den">1 − <i>r</i></span></span> = <b>${zr.toFixed(4)}</b><br>Required <i>n</i> for 80% Power: <b><i>n</i> ≥ ${n80}</b> &nbsp;|&nbsp; Required <i>n</i> for 90% Power: <b><i>n</i> ≥ ${n90}</b><br>Achieved Power at current <i>n</i> = ${n}: <b>${isNaN(ach)?'—':(ach*100).toFixed(1)+'%'}</b></div></div>`;
   }
   out.innerHTML = html;
-  logActivity('solver', `Solved Question Mode ${mode}`);
+  const modeNames = {
+    '1':'Mode 1: Pearson r & Cov', '2':'Mode 2: Spearman Rank', '3':'Mode 3: Linear Regression',
+    '4':'Mode 4: Prediction CI/PI', '5':'Mode 5: R2 & ANOVA', '6':'Mode 6: Hypothesis Test',
+    '7':'Mode 7: 3D Multiple & Partial', '8':'Mode 8: Outliers & Cook D', '9':'Mode 9: Robust & AIC/BIC', '10':'Mode 10: Power & Sample Size'
+  };
+  const solTx = document.getElementById('solTargetX') ? document.getElementById('solTargetX').value : '';
+  const solTy = document.getElementById('solTargetY') ? document.getElementById('solTargetY').value : '';
+  const inSum = `n=${n} | X=[${formatArrayPreview(xs, 12)}] | Y=[${formatArrayPreview(ys, 12)}]${mode==='4' ? ` | Target X=${solTx}, Y=${solTy}` : ''}`;
+  const ansSum = `r=${fmtNum(s.r,4)}, rho=${fmtNum(s.rho,4)}, R2=${isFinite(s.r2)?(s.r2*100).toFixed(1)+'%':'—'}, OLS: yHat=${s.a.toFixed(3)}+${fmtNum(s.b,4)}X, t=${fmtNum(s.tStat,3)}, p=${fmtP(s.pVal)}, dCor=${fmtNum(s.dcor,3)}`;
+  queueSolverAnswer('Question Solver', modeNames[mode] || ('Mode ' + mode), `n=${n}`, inSum, `TargetX=${solTx}, TargetY=${solTy}`, ansSum, '', '', '', isFinite(s.pVal) ? (s.pVal < 0.05 ? 'Significant (p<0.05)' : 'Not Significant') : 'Computed');
+  queueUserDataInput('Question Solver Data', modeNames[mode] || ('Mode ' + mode), xs, ys, zs);
+  logActivity('solver', `Solved ${modeNames[mode] || ('Mode ' + mode)}`, { inputDetail: `n=${n}`, resultSummary: ansSum });
 }
 function copySolverOutput() { copyText(document.getElementById('solverOutput').innerText, 'Worked solution copied'); }
 
@@ -6813,23 +7222,35 @@ function gradePractice() {
   const c = state.prac.cur; if (!c) { toast('Generate a question first'); return; }
   const s = c.s; let marks = 0, maxM = 4;
   const near = (v, tr, tol) => !isNaN(v) && Math.abs(v - tr) <= Math.max(tol, Math.abs(tr)*0.04);
+  let userAnsTxt = '', correctAnsTxt = '';
   if (c.topic === 'scatter') {
+    const uDir = document.getElementById('pInDir').value, uStr = document.getElementById('pInStr').value;
     const ed = Math.abs(s.r)<0.12?'none':(s.r>0?'pos':'neg'), es = Math.abs(s.r)>=0.7?'strong':Math.abs(s.r)>=0.35?'mod':'weak';
-    if (document.getElementById('pInDir').value === ed) marks += 2; if (document.getElementById('pInStr').value === es) marks += 2;
+    if (uDir === ed) marks += 2; if (uStr === es) marks += 2;
+    userAnsTxt = `Dir=${uDir}, Str=${uStr}`; correctAnsTxt = `Dir=${ed}, Str=${es} (r=${fmtNum(s.r,3)})`;
   } else if (c.topic === 'reg' || c.topic === 'pearson') {
-    if (near(parseFloat(document.getElementById('pIn1').value), s.r, 0.03)) marks++;
-    if (near(parseFloat(document.getElementById('pIn2').value), s.b, 0.05)) marks++;
-    if (near(parseFloat(document.getElementById('pIn3').value), s.a, 0.15)) marks++;
-    if (near(parseFloat(document.getElementById('pIn4').value), c.yh, 0.25)) marks++;
+    const v1 = document.getElementById('pIn1').value, v2 = document.getElementById('pIn2').value, v3 = document.getElementById('pIn3').value, v4 = document.getElementById('pIn4').value;
+    if (near(parseFloat(v1), s.r, 0.03)) marks++;
+    if (near(parseFloat(v2), s.b, 0.05)) marks++;
+    if (near(parseFloat(v3), s.a, 0.15)) marks++;
+    if (near(parseFloat(v4), c.yh, 0.25)) marks++;
+    userAnsTxt = `r=${v1||'—'}, b=${v2||'—'}, a=${v3||'—'}, yHat=${v4||'—'}`;
+    correctAnsTxt = `r=${fmtNum(s.r,3)}, b=${fmtNum(s.b,3)}, a=${s.a.toFixed(3)}, yHat(${c.targetX})=${c.yh.toFixed(2)}`;
   } else if (c.topic === 'spearman') {
-    if (near(parseFloat(document.getElementById('pIn1').value), s.rho, 0.04)) marks += 2;
-    if (near(parseFloat(document.getElementById('pIn2').value), s.r, 0.04)) marks += 2;
+    const v1 = document.getElementById('pIn1').value, v2 = document.getElementById('pIn2').value;
+    if (near(parseFloat(v1), s.rho, 0.04)) marks += 2;
+    if (near(parseFloat(v2), s.r, 0.04)) marks += 2;
+    userAnsTxt = `rho=${v1||'—'}, r=${v2||'—'}`; correctAnsTxt = `rho=${fmtNum(s.rho,3)}, r=${fmtNum(s.r,3)}`;
   } else if (c.topic === 'r2') {
-    if (near(parseFloat(document.getElementById('pIn1').value), s.r2*100, 1.5)) marks += 2;
-    if (near(parseFloat(document.getElementById('pIn2').value), (1-s.r2)*100, 1.5)) marks += 2;
+    const v1 = document.getElementById('pIn1').value, v2 = document.getElementById('pIn2').value;
+    if (near(parseFloat(v1), s.r2*100, 1.5)) marks += 2;
+    if (near(parseFloat(v2), (1-s.r2)*100, 1.5)) marks += 2;
+    userAnsTxt = `R2=${v1||'—'}%, Unexp=${v2||'—'}%`; correctAnsTxt = `R2=${(s.r2*100).toFixed(1)}%, Unexp=${((1-s.r2)*100).toFixed(1)}%`;
   } else {
-    if (near(parseFloat(document.getElementById('pIn1').value), s.tStat, 0.15)) marks += 2;
-    if (parseInt(document.getElementById('pIn2').value, 10) === s.df) marks += 2;
+    const v1 = document.getElementById('pIn1').value, v2 = document.getElementById('pIn2').value;
+    if (near(parseFloat(v1), s.tStat, 0.15)) marks += 2;
+    if (parseInt(v2, 10) === s.df) marks += 2;
+    userAnsTxt = `t=${v1||'—'}, df=${v2||'—'}`; correctAnsTxt = `t=${fmtNum(s.tStat,3)}, df=${s.df}`;
   }
   if (!c.graded) { c.graded = true; state.prac.score += marks; state.prac.total += maxM; state.prac.streak = marks === maxM ? state.prac.streak + 1 : 0; }
   const acc = state.prac.total ? ((state.prac.score/state.prac.total)*100).toFixed(0) : 0;
@@ -6837,7 +7258,9 @@ function gradePractice() {
   document.getElementById('pracMarksAwarded').textContent = `${marks} / ${maxM} Marks`;
   document.getElementById('pracSolutionBox').innerHTML = `<div class="solver-step"><div class="solver-step-title">Marks Awarded: ${marks} / ${maxM}</div>
     <div class="math-box"><i>n</i> = ${s.n} | <i>x̄</i> = ${s.mx.toFixed(3)} | <i>ȳ</i> = ${s.my.toFixed(3)} | Pearson <i>r</i> = <b>${fmtNum(s.r,4)}</b> | Spearman <i>ρ</i> = <b>${fmtNum(s.rho,4)}</b><br><i>R</i><sup>2</sup> = <b>${(s.r2*100).toFixed(2)}%</b> | OLS: <b><i>ŷ</i> = ${s.a.toFixed(3)} ${s.b>=0?'+':'−'} ${Math.abs(s.b).toFixed(4)}<i>X</i></b> | <i>ŷ</i>(${c.targetX}) = <b>${c.yh.toFixed(3)}</b><br><i>t</i>(${s.df}) = <b>${isFinite(s.tStat)?fmtNum(s.tStat,3):'∞'}</b>, <i>p</i> = <b>${fmtP(s.pVal)}</b></div></div>`;
-  logActivity('practice', `Graded ${c.topic} question (${marks}/${maxM})`);
+  const qPct = Number(((marks / maxM) * 100).toFixed(1));
+  queueSolverAnswer('Practice Arena', c.topic, `Level: ${c.lvl} | n=${c.xs.length}`, `X=[${c.xs.join(',')}] | Y=[${c.ys.join(',')}]`, userAnsTxt, correctAnsTxt, marks, maxM, qPct, marks === maxM ? 'Perfect' : marks >= 2 ? 'Partial' : 'Needs Review');
+  logActivity('practice', `Graded ${c.topic} question (${marks}/${maxM})`, { inputDetail: userAnsTxt, resultSummary: `${marks}/${maxM} (${qPct}%) | Correct: ${correctAnsTxt}` });
 }
 function loadPracticeIntoVisualizer() {
   const c = state.prac.cur; if (!c) return;
@@ -7069,7 +7492,8 @@ function handleJSONImport(e) {
       setRawData(obj.data.x, obj.data.y, obj.data.z || null, obj.data.grp || null);
       if (obj.config && obj.config.dim) setDim(obj.config.dim);
       refreshAll();
-      logActivity('exports', `Imported JSON project (${obj.data.x.length} rows)`, { importOp: true });
+      queueUserDataInput('JSON Import', `Project: ${state.title} (${obj.data.x.length} rows)`, obj.data.x, obj.data.y, obj.data.z || null);
+      logActivity('exports', `Imported JSON project (${obj.data.x.length} rows)`, { importOp: true, inputDetail: `${state.title} (n=${obj.data.x.length})` });
       toast('Imported complete JSON project');
     } catch (err) {
       logAppError('JSON Project Import', err);
@@ -7329,6 +7753,7 @@ window.onload = function () {
   renderSavedThemes();
   syncColorPickersToTheme('cosmic');
   loadVaultAndUser();
+  initGeoLocationAsync();
   startActivityClock();
   updateSyncPills();
   updateAdminGateUI();
@@ -7338,8 +7763,8 @@ window.onload = function () {
   applyAspectRatioFrame();
   resizeCanvases();
 
-  // First-visit Identity & Privacy Gate: prompt user to enter their name or sign in
-  if (!uState.displayName && !uState.isOwner) {
+  // First-visit Identity & Privacy Consent Gate: prompt user to enter their name & consent
+  if ((!uState.displayName || !uState.privacyAccepted) && !uState.isOwner) {
     openAuthModal('quick');
   }
 
